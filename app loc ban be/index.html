@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HobbyConnect – Kết nối qua sở thích</title>
+  <meta name="description" content="Khám phá và kết nối với những người có sở thích giống bạn xung quanh. HobbyConnect – nơi tình bạn bắt đầu từ đam mê." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== SPLASH SCREEN ===== -->
+  <div id="splash-screen" class="splash">
+    <div class="splash-content">
+      <div class="splash-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="28" fill="url(#grad1)" />
+            <path d="M20 28c0-5.5 4.5-10 10-10s10 4.5 10 10c0 8-10 14-10 14S20 36 20 28z" fill="white" opacity="0.9"/>
+            <circle cx="38" cy="20" r="6" fill="url(#grad2)" />
+            <defs>
+              <linearGradient id="grad1" x1="0" y1="0" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#7C3AED"/>
+                <stop offset="1" stop-color="#2563EB"/>
+              </linearGradient>
+              <linearGradient id="grad2" x1="32" y1="14" x2="44" y2="26" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#F472B6"/>
+                <stop offset="1" stop-color="#FB923C"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1 class="splash-title">HobbyConnect</h1>
+      </div>
+      <p class="splash-tagline">Kết nối qua đam mê · Tìm bạn qua sở thích</p>
+      <div class="splash-loader">
+        <div class="loader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== AUTH SCREEN ===== -->
+  <div id="auth-screen" class="screen hidden">
+    <div class="auth-bg">
+      <div class="auth-orb orb1"></div>
+      <div class="auth-orb orb2"></div>
+      <div class="auth-orb orb3"></div>
+    </div>
+    <div class="auth-container">
+      <div class="auth-logo">
+        <div class="logo-icon logo-icon--sm">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="28" fill="url(#grad1b)" />
+            <path d="M20 28c0-5.5 4.5-10 10-10s10 4.5 10 10c0 8-10 14-10 14S20 36 20 28z" fill="white" opacity="0.9"/>
+            <circle cx="38" cy="20" r="6" fill="url(#grad2b)" />
+            <defs>
+              <linearGradient id="grad1b" x1="0" y1="0" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#7C3AED"/><stop offset="1" stop-color="#2563EB"/>
+              </linearGradient>
+              <linearGradient id="grad2b" x1="32" y1="14" x2="44" y2="26" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#F472B6"/><stop offset="1" stop-color="#FB923C"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span>HobbyConnect</span>
+      </div>
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <button class="tab-btn active" id="tab-login" onclick="switchAuthTab('login')">Đăng nhập</button>
+        <button class="tab-btn" id="tab-register" onclick="switchAuthTab('register')">Đăng ký</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
+        <h2>Chào mừng trở lại! 👋</h2>
+        <p class="form-subtitle">Đăng nhập để khám phá bạn bè mới</p>
+        <div class="form-group">
+          <label>Tên đăng nhập</label>
+          <input type="text" id="login-username" placeholder="Nhập tên đăng nhập..." required />
+        </div>
+        <div class="form-group">
+          <label>Mật khẩu</label>
+          <input type="password" id="login-password" placeholder="Nhập mật khẩu..." required />
+        </div>
+        <div class="form-error" id="login-error"></div>
+        <button type="submit" class="btn-primary btn-full">Đăng nhập ✨</button>
+        <p class="form-hint">Chưa có tài khoản? <a href="#" onclick="switchAuthTab('register')">Đăng ký ngay</a></p>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="auth-form hidden" onsubmit="handleRegister(event)">
+        <h2>Tạo tài khoản 🚀</h2>
+        <p class="form-subtitle">Bắt đầu hành trình tìm bạn qua sở thích</p>
+        <div class="form-group">
+          <label>Tên hiển thị</label>
+          <input type="text" id="reg-name" placeholder="Tên của bạn..." required />
+        </div>
+        <div class="form-group">
+          <label>Tên đăng nhập</label>
+          <input type="text" id="reg-username" placeholder="username..." required />
+        </div>
+        <div class="form-group">
+          <label>Tuổi</label>
+          <input type="number" id="reg-age" placeholder="Tuổi..." min="13" max="99" required />
+        </div>
+        <div class="form-group">
+          <label>Vị trí (thành phố)</label>
+          <input type="text" id="reg-location" placeholder="Hà Nội, TP.HCM..." required />
+        </div>
+        <div class="form-group">
+          <label>Mật khẩu</label>
+          <input type="password" id="reg-password" placeholder="Mật khẩu..." required />
+        </div>
+        <div class="form-error" id="reg-error"></div>
+        <button type="submit" class="btn-primary btn-full">Tiếp tục →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== ONBOARDING – PICK INTERESTS ===== -->
+  <div id="onboarding-screen" class="screen hidden">
+    <div class="onboarding-header">
+      <div class="auth-logo">
+        <div class="logo-icon logo-icon--sm">
+          <svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="28" fill="url(#g1c)"/><path d="M20 28c0-5.5 4.5-10 10-10s10 4.5 10 10c0 8-10 14-10 14S20 36 20 28z" fill="white" opacity="0.9"/><circle cx="38" cy="20" r="6" fill="url(#g2c)"/><defs><linearGradient id="g1c" x1="0" y1="0" x2="60" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#7C3AED"/><stop offset="1" stop-color="#2563EB"/></linearGradient><linearGradient id="g2c" x1="32" y1="14" x2="44" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#F472B6"/><stop offset="1" stop-color="#FB923C"/></linearGradient></defs></svg>
+        </div>
+        <span>HobbyConnect</span>
+      </div>
+    </div>
+    <div class="onboarding-content">
+      <div class="onboarding-step" id="ob-step1">
+        <h2>Chọn sở thích của bạn 🎯</h2>
+        <p>Chọn ít nhất 3 sở thích để chúng tôi tìm bạn phù hợp nhất</p>
+        <div class="interests-grid" id="interests-grid"></div>
+        <div class="ob-counter"><span id="selected-count">0</span> / 3+ đã chọn</div>
+        <button class="btn-primary" id="ob-next-btn" onclick="goToStep2()" disabled>Tiếp theo →</button>
+      </div>
+      <div class="onboarding-step hidden" id="ob-step2">
+        <h2>Giới thiệu bản thân 📝</h2>
+        <p>Một vài dòng về bạn để mọi người biết thêm</p>
+        <div class="avatar-picker">
+          <div class="avatar-preview" id="avatar-preview">
+            <img src="" id="avatar-img" alt="Avatar" />
+            <div class="avatar-overlay">📷</div>
+          </div>
+          <p class="avatar-hint">Chọn avatar</p>
+          <div class="avatar-options" id="avatar-options"></div>
+        </div>
+        <div class="form-group">
+          <label>Bio (giới thiệu ngắn)</label>
+          <textarea id="ob-bio" placeholder="Tôi là người yêu thích âm nhạc và du lịch..." rows="3"></textarea>
+        </div>
+        <button class="btn-primary btn-full" onclick="finishOnboarding()">Hoàn tất 🎉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MAIN APP ===== -->
+  <div id="app-screen" class="screen hidden">
+    <!-- Sidebar (desktop) / Bottom Nav (mobile) -->
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon logo-icon--sm">
+          <svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="28" fill="url(#g1d)"/><path d="M20 28c0-5.5 4.5-10 10-10s10 4.5 10 10c0 8-10 14-10 14S20 36 20 28z" fill="white" opacity="0.9"/><circle cx="38" cy="20" r="6" fill="url(#g2d)"/><defs><linearGradient id="g1d" x1="0" y1="0" x2="60" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#7C3AED"/><stop offset="1" stop-color="#2563EB"/></linearGradient><linearGradient id="g2d" x1="32" y1="14" x2="44" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#F472B6"/><stop offset="1" stop-color="#FB923C"/></linearGradient></defs></svg>
+        </div>
+        <span class="sidebar-brand">HobbyConnect</span>
+      </div>
+      <ul class="nav-list">
+        <li><a href="#" class="nav-item active" id="nav-discover" onclick="showPage('discover', this)">
+          <span class="nav-icon">🔍</span><span class="nav-label">Khám phá</span>
+        </a></li>
+        <li><a href="#" class="nav-item" id="nav-friends" onclick="showPage('friends', this)">
+          <span class="nav-icon">👥</span><span class="nav-label">Bạn bè</span>
+          <span class="nav-badge hidden" id="friends-badge">0</span>
+        </a></li>
+        <li><a href="#" class="nav-item" id="nav-chat" onclick="showPage('chat', this)">
+          <span class="nav-icon">💬</span><span class="nav-label">Tin nhắn</span>
+          <span class="nav-badge hidden" id="chat-badge">0</span>
+        </a></li>
+        <li><a href="#" class="nav-item" id="nav-profile" onclick="showPage('profile', this)">
+          <span class="nav-icon">👤</span><span class="nav-label">Hồ sơ</span>
+        </a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <div class="sidebar-user" id="sidebar-user">
+          <img src="" id="sidebar-avatar" alt="avatar" class="sidebar-avatar" />
+          <div>
+            <div class="sidebar-name" id="sidebar-name"></div>
+            <div class="sidebar-online">● Đang hoạt động</div>
+          </div>
+        </div>
+        <button class="btn-logout" onclick="handleLogout()" title="Đăng xuất">⏻</button>
+      </div>
+    </nav>
+
+    <div class="app-view-controls">
+      <button class="view-mode-toggle" id="view-mode-toggle" type="button" onclick="toggleDeviceMode()" aria-pressed="false">
+        Điện thoại
+      </button>
+      <button class="theme-mode-toggle" id="theme-mode-toggle" type="button" onclick="toggleThemeMode()" aria-pressed="false" aria-label="Chuyển sang giao diện sáng">
+        ☀️ Sáng
+      </button>
+    </div>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="bottom-nav">
+      <a href="#" class="bnav-item active" id="bnav-discover" onclick="showPage('discover', this, true)">
+        <span>🔍</span><span>Khám phá</span>
+      </a>
+      <a href="#" class="bnav-item" id="bnav-friends" onclick="showPage('friends', this, true)">
+        <span>👥</span><span>Bạn bè</span>
+        <span class="bnav-badge hidden" id="bnav-friends-badge">0</span>
+      </a>
+      <a href="#" class="bnav-item" id="bnav-chat" onclick="showPage('chat', this, true)">
+        <span>💬</span><span>Tin nhắn</span>
+        <span class="bnav-badge hidden" id="bnav-chat-badge">0</span>
+      </a>
+      <a href="#" class="bnav-item" id="bnav-profile" onclick="showPage('profile', this, true)">
+        <span>👤</span><span>Hồ sơ</span>
+      </a>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+      <!-- DISCOVER PAGE -->
+      <div id="page-discover" class="page active">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Khám phá 🔍</h1>
+            <p class="page-subtitle">Tìm bạn có sở thích tương đồng</p>
+          </div>
+          <div class="discover-filters">
+            <select id="filter-interest" onchange="filterDiscover()" class="filter-select">
+              <option value="all">Tất cả sở thích</option>
+            </select>
+            <select id="filter-sort" onchange="filterDiscover()" class="filter-select">
+              <option value="match">Độ phù hợp</option>
+              <option value="online">Đang online</option>
+              <option value="new">Mới nhất</option>
+            </select>
+          </div>
+        </div>
+        <div class="discover-grid" id="discover-grid"></div>
+      </div>
+
+      <!-- FRIENDS PAGE -->
+      <div id="page-friends" class="page hidden">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Bạn bè 👥</h1>
+            <p class="page-subtitle">Quản lý kết nối của bạn</p>
+          </div>
+        </div>
+        <div class="friends-tabs">
+          <button class="ftab active" onclick="switchFriendTab('list', this)">Bạn bè (<span id="friends-count">0</span>)</button>
+          <button class="ftab" onclick="switchFriendTab('requests', this)">Lời mời (<span id="requests-count">0</span>)</button>
+          <button class="ftab" onclick="switchFriendTab('suggestions', this)">Gợi ý</button>
+        </div>
+        <div id="friends-list-view" class="friends-view"></div>
+        <div id="friends-requests-view" class="friends-view hidden"></div>
+        <div id="friends-suggestions-view" class="friends-view hidden"></div>
+      </div>
+
+      <!-- CHAT PAGE -->
+      <div id="page-chat" class="page hidden">
+        <div class="chat-layout">
+          <div class="chat-sidebar" id="chat-sidebar">
+            <div class="chat-search">
+              <input type="text" placeholder="🔍 Tìm kiếm..." id="chat-search-input" oninput="filterChats()" />
+            </div>
+            <div class="chat-list" id="chat-list"></div>
+          </div>
+          <div class="chat-main" id="chat-main">
+            <div class="chat-empty" id="chat-empty">
+              <div class="chat-empty-icon">💬</div>
+              <h3>Chọn cuộc trò chuyện</h3>
+              <p>Bắt đầu nhắn tin với bạn bè của bạn</p>
+            </div>
+            <div class="chat-window hidden" id="chat-window">
+              <div class="chat-header" id="chat-header"></div>
+              <div class="chat-messages" id="chat-messages"></div>
+              <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Nhắn tin..." onkeypress="handleChatKeypress(event)" />
+                <button class="btn-send" onclick="sendMessage()" id="btn-send">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFILE PAGE -->
+      <div id="page-profile" class="page hidden">
+        <div class="profile-hero" id="profile-hero">
+          <div class="profile-hero-bg"></div>
+          <div class="profile-hero-content">
+            <div class="profile-avatar-wrap">
+              <img src="" id="profile-avatar" alt="avatar" class="profile-avatar" />
+              <div class="profile-online-dot"></div>
+            </div>
+            <h2 id="profile-name" class="profile-name"></h2>
+            <p id="profile-location" class="profile-location"></p>
+          </div>
+        </div>
+      
+        <div class="profile-body">
+          <div class="profile-stats">
+            <div class="stat-card">
+              <div class="stat-num" id="stat-friends">0</div>
+              <div class="stat-label">Bạn bè</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num" id="stat-interests">0</div>
+              <div class="stat-label">Sở thích</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num" id="stat-matches">0</div>
+              <div class="stat-label">Phù hợp</div>
+            </div>
+          </div>
+
+          <div class="profile-section">
+            <h3>Về tôi</h3>
+            <div class="profile-bio-wrap">
+              <p id="profile-bio-display" class="profile-bio"></p>
+              <button class="btn-edit-bio" onclick="editBio()" id="edit-bio-btn">✏️ Chỉnh sửa</button>
+            </div>
+            <div id="bio-edit-area" class="hidden">
+              <textarea id="bio-textarea" rows="3" placeholder="Giới thiệu về bản thân..."></textarea>
+              <div class="bio-edit-actions">
+                <button class="btn-secondary" onclick="cancelEditBio()">Hủy</button>
+                <button class="btn-primary" onclick="saveBio()">Lưu</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-section">
+            <h3>Sở thích của tôi</h3>
+            <div class="interests-display" id="profile-interests-display"></div>
+            <button class="btn-secondary btn-sm" onclick="editInterests()" style="margin-top:12px">+ Chỉnh sửa sở thích</button>
+          </div>
+        </div>
+
+        <!-- Edit Interests Modal -->
+        <div class="modal hidden" id="interests-modal">
+          <div class="modal-overlay" onclick="closeInterestsModal()"></div>
+          <div class="modal-box">
+            <h3>Chỉnh sửa sở thích</h3>
+            <div class="interests-grid interests-grid--modal" id="modal-interests-grid"></div>
+            <div class="modal-actions">
+              <button class="btn-secondary" onclick="closeInterestsModal()">Hủy</button>
+              <button class="btn-primary" onclick="saveInterests()">Lưu</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- User Detail Modal -->
+  <div class="modal hidden" id="user-modal">
+    <div class="modal-overlay" onclick="closeUserModal()"></div>
+    <div class="modal-box modal-box--user" id="user-modal-content"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html> 
